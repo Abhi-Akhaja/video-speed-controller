@@ -12,6 +12,8 @@ from auth import verify_google_access_token, create_session_token, get_current_u
 
 # 3. Module imports
 import models  # noqa: F401 (registers the table)
+import os
+ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "*")
 
 
 Base.metadata.create_all(bind=engine)
@@ -22,7 +24,7 @@ app = FastAPI(title="Video Speed Controller API")
 # We'll lock this down to your real extension id in a later step.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["ALLOWED_ORIGIN"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
