@@ -24,7 +24,7 @@ app = FastAPI(title="Video Speed Controller API")
 # We'll lock this down to your real extension id in a later step.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["ALLOWED_ORIGIN"],
+    allow_origins=[ALLOWED_ORIGIN],
     allow_methods=["*"],
     allow_headers=["*"],
 )
